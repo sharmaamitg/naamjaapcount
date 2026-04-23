@@ -5,20 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Naam Jaap Counter</title>
     <style>
-        body { font-family: Arial, sans-serif; }
-        #counter { font-size: 24px; margin: 20px; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .counter-display {
+            background: #f0f0f0;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            border: 3px solid #667eea;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #increment {
+            background: #667eea;
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        #increment:active {
+            transform: translateY(0);
+        }
+        
+        #reset {
+            background: #ff6b6b;
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .info {
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
     </style>
 </head>
 <body>
-    <h1>Naam Jaap Counter</h1>
-    <div id="counter">0</div>
-    <button id="increment">Increment</button>
+    <div class="container">
+        <h1>🙏 Naam Jaap Counter 🙏</h1>
+        <div class="counter-display" id="counter">0</div>
+        <div class="button-container">
+            <button id="increment">➕ Count</button>
+            <button id="reset">🔄 Reset</button>
+        </div>
+        <div class="info">
+            <p>Your count is saved automatically</p>
+        </div>
+    </div>
+
     <script>
-        const counter = document.getElementById('counter');
-        let count = 0;
-        document.getElementById('increment').addEventListener('click', () => {
+        const counterDisplay = document.getElementById('counter');
+        const incrementBtn = document.getElementById('increment');
+        const resetBtn = document.getElementById('reset');
+        
+        // Load count from localStorage
+        let count = localStorage.getItem('naamJaapCount') ? parseInt(localStorage.getItem('naamJaapCount')) : 0;
+        counterDisplay.textContent = count;
+        
+        // Increment counter
+        incrementBtn.addEventListener('click', () => {
             count++;
-            counter.textContent = count;
+            counterDisplay.textContent = count;
+            localStorage.setItem('naamJaapCount', count);
+        });
+        
+        // Reset counter
+        resetBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset the counter?')) {
+                count = 0;
+                counterDisplay.textContent = count;
+                localStorage.setItem('naamJaapCount', count);
+            }
         });
     </script>
 </body>
